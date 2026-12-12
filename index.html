@@ -1,0 +1,327 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b0b0c">
+  <title>عرب بيور | جرود المسؤولين</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <a class="brand" href="#" aria-label="عرب بيور">
+        <img src="assets/arab-pure-logo.png" alt="شعار عرب بيور">
+        <span class="brand-copy">
+          <strong>عرب بيور</strong>
+          <span>ARAB PURE</span>
+        </span>
+      </a>
+
+      <div class="side-divider"></div>
+      <p class="nav-caption">القائمة الرئيسية</p>
+      <nav class="navigation" aria-label="القائمة الرئيسية">
+        <button class="nav-link active" type="button" data-page="home">
+          <span class="nav-icon" aria-hidden="true">⌂</span>
+          <span>الرئيسية</span>
+        </button>
+        <button class="nav-link" type="button" data-page="inventory">
+          <span class="nav-icon" aria-hidden="true">▤</span>
+          <span>جرود المسؤولين</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <span class="status-dot"></span>
+        <span>نظام الجرد الأسبوعي</span>
+      </div>
+    </aside>
+
+    <main class="main-content">
+      <header class="topbar">
+        <div>
+          <p class="eyebrow">لوحة التحكم</p>
+          <h1 id="page-title">الرئيسية</h1>
+        </div>
+        <div class="topbar-meta">
+          <span class="live-dot"></span>
+          <span>نظام تقييم الأداء</span>
+        </div>
+      </header>
+
+      <section id="home-page" class="page-section">
+        <div class="welcome-card">
+          <img class="welcome-photo" src="assets/nature-hero.jpg" alt="" aria-hidden="true">
+          <div class="welcome-copy">
+            <span class="gold-label">أهلًا بك في نظام الجرد</span>
+            <h2>تقييم واضح، ومتابعة أسهل.</h2>
+            <p>سجّل أداء المسؤولين أسبوعيًا، ودع النظام يحسب المتوسط ويحدد التقدير ونقاط التحسين.</p>
+            <button class="button button-gold" type="button" data-open-inventory>
+              <span>ابدأ جردًا جديدًا</span>
+              <span aria-hidden="true">←</span>
+            </button>
+          </div>
+          <div class="welcome-mark" aria-hidden="true"><span>AP</span><i></i></div>
+        </div>
+
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">نظرة عامة</p>
+            <h2>ملخص الجرد</h2>
+          </div>
+          <span id="today-date" class="muted"></span>
+        </div>
+        <div class="stats-grid">
+          <article class="stat-card">
+            <span class="stat-icon">▤</span>
+            <span class="stat-label">إجمالي الجرود</span>
+            <strong id="stat-total">0</strong>
+            <span class="stat-foot">جرد محفوظ</span>
+          </article>
+          <article class="stat-card">
+            <span class="stat-icon">✓</span>
+            <span class="stat-label">ممتاز جدًا</span>
+            <strong id="stat-excellent">0</strong>
+            <span class="stat-foot">حسب سلم التقدير لكل فئة</span>
+          </article>
+          <article class="stat-card">
+            <span class="stat-icon">◷</span>
+            <span class="stat-label">آخر جرد</span>
+            <strong id="stat-recent">—</strong>
+            <span class="stat-foot">حسب تاريخ الحفظ</span>
+          </article>
+        </div>
+
+        <div class="section-heading recent-heading">
+          <div>
+            <p class="eyebrow">سجل النظام</p>
+            <h2>آخر الجرود</h2>
+          </div>
+          <button class="text-button" type="button" data-open-inventory>عرض الجرود ←</button>
+        </div>
+        <div id="home-recent" class="recent-list"></div>
+      </section>
+
+      <section id="inventory-page" class="page-section hidden">
+        <div class="inventory-intro">
+          <div>
+            <p class="eyebrow">تقييم الأداء الأسبوعي</p>
+            <h2>جرود المسؤولين</h2>
+            <p>أدخل درجات الرومات الأساسية وتقييم الكنترول والرومات الثانوية لحساب التقييم النهائي التقديري.</p>
+          </div>
+          <button id="new-audit-button" class="button button-outline" type="button">＋ جرد جديد</button>
+        </div>
+
+        <div class="inventory-layout">
+          <section class="panel form-panel">
+            <div class="panel-heading">
+              <div>
+                <span class="gold-label">نموذج الجرد</span>
+                <h3>بيانات المسؤول</h3>
+              </div>
+              <label class="role-select-wrap">
+                <span>نوع المسؤول</span>
+                <select id="role-select" aria-label="نوع المسؤول">
+                  <option value="support">Support Manager</option>
+                  <option value="admin">Admin Manager</option>
+                  <option value="supervisor">المشرفين</option>
+                </select>
+              </label>
+            </div>
+
+            <form id="audit-form">
+              <div class="field-grid identity-grid">
+                <label class="field">
+                  <span>اسم المسؤول <small>(اختياري)</small></span>
+                  <input id="manager-name" type="text" maxlength="80" placeholder="اكتب الاسم">
+                </label>
+                <label class="field">
+                  <span>copy user id <b>*</b></span>
+                  <input id="manager-id" type="text" maxlength="40" inputmode="numeric" pattern="[0-9]+" title="أدخل الأيدي الرقمي فقط" placeholder="مثال: 123456789" required>
+                </label>
+              </div>
+
+              <div class="field-section">
+                <div class="field-section-title">
+                  <div>
+                    <h4>الرومات الثانوية</h4>
+                    <p>يظهر تقدير الساعات والرسائل بجانب العدد ويُحتسب ضمن التقييم النهائي.</p>
+                  </div>
+                </div>
+                <div class="field-grid" id="weekly-fields"></div>
+                <div id="weekly-guidance" class="guidance-box">أدخل درجات الرومات لعرض التقييم التقديري ومتطلبات الأسبوع.</div>
+              </div>
+
+              <div class="field-section">
+                <div class="field-section-title">
+                  <div>
+                    <h4>درجات الرومات الأساسية</h4>
+                    <p>تدخل درجات هذه الرومات في التقييم النهائي التقديري.</p>
+                  </div>
+                  <span class="required-hint">تُحتسب مع الرومات الأخرى</span>
+                </div>
+                <div class="field-grid score-grid" id="primary-fields"></div>
+              </div>
+
+              <div class="field-section">
+                <div class="field-section-title">
+                  <div>
+                    <h4>تقييم الكنترول</h4>
+                    <p>يقيّم الكنترول هذه الرومات وتدخل درجاتها في التقييم النهائي.</p>
+                  </div>
+                  <div class="field-title-badges">
+                    <span class="control-badge">إدخال الكنترول</span>
+                    <span class="required-hint">كل الدرجات مطلوبة</span>
+                  </div>
+                </div>
+                <div class="field-grid score-grid" id="control-fields"></div>
+              </div>
+
+              <div id="vacation-section" class="field-section vacation-section hidden">
+                <div class="field-section-title">
+                  <div>
+                    <h4>روم الإجازات</h4>
+                    <p>عدد الإجازات المقبولة للإدارة الصغرى؛ لا يدخل في التقييم.</p>
+                  </div>
+                  <span class="control-badge">للأدمن فقط · مستثنى من التقييم</span>
+                </div>
+                <label id="vacation-count-field" class="field vacation-field">
+                  <span>عدد الإجازات المقبولة للإدارة الصغرى</span>
+                  <input id="vacation-count" type="number" min="0" step="1" inputmode="numeric" placeholder="مثال: 2">
+                </label>
+              </div>
+
+              <label class="field notes-field">
+                <span>ملاحظات المسؤولين <small>(تظهر في الرسالة النهائية)</small></span>
+                <textarea id="manager-notes" rows="3" maxlength="600" placeholder="مثال: شد في المراقبات — اتركها فارغة لاستخدام ملاحظة التحسين التلقائية"></textarea>
+              </label>
+              <label class="field message-rating-field">
+                <span>التقييم في الرسالة النهائية <small>(إجازة أو جديد لا يتطلبان درجات)</small></span>
+                <select id="message-rating">
+                  <option value="automatic">حسب التقييم المحسوب</option>
+                  <option value="إجازة">إجازة</option>
+                  <option value="جديد">جديد</option>
+                </select>
+              </label>
+              <div class="form-actions">
+                <button class="button button-gold" type="submit">حفظ الجرد</button>
+                <button id="reset-form-button" class="button button-ghost" type="button">تفريغ الحقول</button>
+                <span id="form-message" role="status" aria-live="polite"></span>
+              </div>
+            </form>
+          </section>
+
+          <aside class="results-column">
+            <section id="result-card" class="panel result-card">
+              <div class="result-topline">
+                <span class="gold-label">نتيجة التقييم</span>
+                <span id="result-role" class="role-chip">Support Manager</span>
+              </div>
+              <div class="score-display">
+                <strong id="result-score">—</strong>
+                <span id="result-score-limit">/ 100</span>
+              </div>
+              <span id="result-grade" class="grade-badge">بانتظار الدرجات</span>
+              <div class="result-rule"></div>
+              <p class="result-label">التقييم التقديري لكل الرومات</p>
+              <div id="average-breakdown" class="breakdown-list">
+                <p class="empty-breakdown">أدخل الدرجات المطلوبة لعرض النتيجة.</p>
+              </div>
+            </section>
+
+            <section class="panel note-card">
+              <div class="note-title">
+                <span class="note-icon">✦</span>
+                <div>
+                  <span class="gold-label">اقتراح تلقائي</span>
+                  <h3>ملاحظة التحسين</h3>
+                </div>
+              </div>
+              <p id="auto-note">ستظهر نقاط التحسين بعد إدخال درجات الرومات الأساسية.</p>
+            </section>
+
+            <section class="panel rubric-card">
+              <div class="section-heading compact-heading">
+                <div>
+                  <p class="eyebrow">سلم التقديرات</p>
+                  <h3>معايير التقييم</h3>
+                </div>
+              </div>
+              <div class="rubric-list">
+                <div><span class="rubric-dot dot-excellent"></span><span>80 – 100</span><strong>ممتاز جدًا</strong></div>
+                <div><span class="rubric-dot dot-good"></span><span>60 – 79</span><strong>ممتاز</strong></div>
+                <div><span class="rubric-dot dot-mid"></span><span>40 – 59</span><strong>جيد جدًا</strong></div>
+                <div><span class="rubric-dot dot-low"></span><span>30 – 39</span><strong>جيد</strong></div>
+                <div><span class="rubric-dot dot-bad"></span><span>0 – 29</span><strong>سيء</strong></div>
+              </div>
+              <p class="rubric-warning">يُحسب النهائي بمتوسط درجات الرومات، وتُمثّل تقديرات الساعات والرسائل بمنتصف نطاقها.</p>
+            </section>
+          </aside>
+        </div>
+
+        <section class="panel saved-panel">
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow">السجل المحفوظ</p>
+              <h2>جرود المسؤولين</h2>
+            </div>
+            <label class="search-box">
+              <span aria-hidden="true">⌕</span>
+              <input id="search-audits" type="search" placeholder="ابحث بالاسم أو الأيدي">
+            </label>
+          </div>
+          <div id="saved-audits" class="saved-list"></div>
+        </section>
+
+        <section class="panel final-messages-panel">
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow">بعد إكمال الجرد</p>
+              <h2>ملاحظات المسؤولين النهائية</h2>
+            </div>
+            <span class="muted">تُجمع جرود الفترة المحددة فقط في رسائل جاهزة لديسكورد</span>
+          </div>
+          <div class="message-date-filter">
+            <label class="message-date-field">
+              <span>من تاريخ</span>
+              <input id="message-audit-date-from" type="date" aria-label="من تاريخ">
+            </label>
+            <label class="message-date-field">
+              <span>إلى تاريخ</span>
+              <input id="message-audit-date-to" type="date" aria-label="إلى تاريخ">
+            </label>
+            <small>الفترة تشمل تاريخ البداية والنهاية. يبدأ التاريخان بتاريخ اليوم، وتبقى الجرود الأخرى محفوظة في السجل.</small>
+          </div>
+          <div class="message-generators">
+            <article class="message-generator">
+              <div class="message-generator-heading">
+                <div>
+                  <span class="gold-label">Support Manager</span>
+                  <h3>ملاحظات السبورت منيجر</h3>
+                </div>
+                <button class="button button-outline generate-message" type="button" data-generate="support">نسخ رسالة السبورت</button>
+              </div>
+              <textarea id="support-message" rows="10" readonly aria-label="رسالة ملاحظات السبورت منيجر" placeholder="اضغط الزر لتجهيز رسالة السبورت ونسخها"></textarea>
+              <span id="support-message-status" class="message-status" role="status" aria-live="polite"></span>
+            </article>
+            <article class="message-generator">
+              <div class="message-generator-heading">
+                <div>
+                  <span class="gold-label">Admin Manager</span>
+                  <h3>ملاحظات الادمن منيجر</h3>
+                </div>
+                <button class="button button-outline generate-message" type="button" data-generate="admin">نسخ رسالة الادمن</button>
+              </div>
+              <textarea id="admin-message" rows="10" readonly aria-label="رسالة ملاحظات الادمن منيجر" placeholder="اضغط الزر لتجهيز رسالة الادمن ونسخها"></textarea>
+              <span id="admin-message-status" class="message-status" role="status" aria-live="polite"></span>
+            </article>
+          </div>
+        </section>
+      </section>
+      <footer class="page-footer"><span>ARAB PURE</span><span>نظام الجرد الأسبوعي</span></footer>
+    </main>
+  </div>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="app.js"></script>
+</body>
+</html>
