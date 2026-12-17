@@ -694,7 +694,7 @@ function buildRoleMessage(roleKey) {
       .filter(Boolean)
       .join(" | ");
     const countLine = exactCounts ? `العدد الدقيق : ${exactCounts}\n` : "";
-        return `<@${audit.managerId}>\nالتقييم : ${grade}\n\`الملاحظات : ${notes}\``;
+        return `<@${audit.managerId}>\nالتقييم : ${grade}\n\`الملاحظات : ${notes}\``; });
     
   return `\`${title}\`\n\n${divider}\n${entries.join(`\n${divider}\n`)}\n${divider}\n\n||@everyone @here||`;
 }
